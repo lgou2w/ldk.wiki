@@ -1,3 +1,5 @@
+<a name="install"></a>
+
 ![](https://raw.githubusercontent.com/lgou2w/ldk/develop/.images/ldk-logo.png)
 
 **<p align="center">一个多平台的 lgou2w 开发套件.</p>**
@@ -12,7 +14,7 @@
 
 ## 基础
 
-> 相对 `LDK` 而言，它其实是一个开发套件依赖库。如果您是基于 `Bukkit` 插件开发的话请参阅 [Bukkit](#bukkit) 安装。
+> 相对 `LDK` 而言，它其实是一个开发套件依赖库。如果您是基于 `Bukkit` 插件开发的话请参阅 [Bukkit](#bukkit) 安装。需要注意的是，`LDK` 整个项目都是基于 `Kotlin` 语言开发的。所以如果你的项目是 `Java` 或者其他请注意 `shaded kotlin-stdlib` 依赖库。
 
 ### 项目依赖管理
 
@@ -96,4 +98,4 @@ mvn clean package
 
 **具体包含了哪些常用模块，可以到这里 [`ldk-bukkit-plugin/pom.xml#L28-L113`](https://github.com/lgou2w/ldk/blob/develop/ldk-bukkit/ldk-bukkit-plugin/pom.xml#L28-L113) 查看。**
 
-#### [回到顶部](#安装)
+#### [回到顶部](#install)
