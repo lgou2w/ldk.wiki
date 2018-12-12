@@ -7,9 +7,8 @@
 > 一切都有一个开始。
 
 * [基础](#基础)
-* [Bukkit](#bukkit)
 * [手动安装](#手动安装)
-* [接下来](#接下来)
+* [Bukkit](#bukkit)
 
 ## 基础
 
@@ -62,8 +61,39 @@ dependencies {
 
 ### 集成开发环境
 
-## Bukkit
+> 这种方法安装其实就是给开发工具添加本地依赖库。例如 `Intellij IDEA`、`Eclipse` 或 `BetBeans` 等等这些开发工具，可以从下面下载已构建好的归档依赖库。具体如何给开发工具添加依赖库，不再一一说明。
+
+* [`稳定版`](http://www.soulbound.me/job/ldk/) (master)
+* [`开发版`](http://www.soulbound.me/job/ldk_Dev) (develop)
+
+非常感谢 [**`@25`**](https://github.com/25) 提供的 `Jenkins CI` 生命周期。
+
+PS.强烈建议使用 `Maven` 或 `Gradle` 项目依赖管理。（雾
+
 ## 手动安装
-## 接下来
+
+> 当然您也可以克隆 `LDK` 来自己手动构建，甚至您还可以修改源代码来扩展高级功能。
+
+构建准备:
+
+* [Git](https://git-scm.com/)
+* [JDK 8](https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
+* [Maven 3.3+](http://maven.apache.org/download.cgi)
+
+开始构建:
+
+```bash
+git clone https://github.com/lgou2w/ldk.git
+cd ldk
+mvn clean package
+```
+
+之后在每个模块内的 `target` 找到已构建好的归档依赖库。
+
+## Bukkit
+
+> 对于 `Bukkit` 来说，`LDK` 显得有点特殊。其实 `LDK` 的前身就是 [`MoonLake`](https://github.com/McMoonLakeDev/MoonLake) 核心插件，只不过已经存档且弃坑了。`LDK` 的出现就是为了解决耦合性，提高扩展性的。回到正题，除去 [`ldk-bukkit-plugin`](https://github.com/lgou2w/ldk/blob/develop/ldk-bukkit/ldk-bukkit-plugin) 模块，其他的 `ldk-bukkit` 模块都是可以单独依赖的。它只不过是为 `Bukkit` 服务端提供了一个 `LDK` 的插件运行时，包含了一些常用的模块，方便其他插件使用和依赖。
+
+**具体包含了哪些常用模块，可以到这里 [`ldk-bukkit-plugin/pom.xml#L28-L113`](https://github.com/lgou2w/ldk/blob/develop/ldk-bukkit/ldk-bukkit-plugin/pom.xml#L28-L113) 查看。**
 
 #### [回到顶部](#安装)
