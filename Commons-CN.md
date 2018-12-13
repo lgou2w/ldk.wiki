@@ -6,7 +6,7 @@
 
 ## 公用扩展
 
-> 公用扩展是 `LDK` 中最基本的模块，其他高阶模块基本都会依赖使用。并且一些内联函数、扩展函数都会使用这些类型别名，来实现函数式编程。
+> 公用扩展是 `LDK` 中最基础的模块，其他高阶模块都会依赖使用。并且一些内联函数、扩展函数都会使用这些类型别名，来实现高阶的函数式编程。
 
 * 模块信息
 ```xml
@@ -16,7 +16,14 @@
 </module>
 ```
 
-### 类型别名
+## 目录
+
+* [类型别名](#aliases)
+* [扩展函数](#extended)
+* [委托属性](#delegates)
+* [工具类](#tools)
+
+### 类型别名 <a name="aliases"></a>
 
 | 名称       | Kotlin (LDK = Kotlin)                    | Java                    |
 | :--------: | :-------------------------------------- | :----------------------- |
@@ -29,7 +36,7 @@
 | 可回调     | `Callable<T>` = `() -> T`                | `Function<T>`           |
 | 可运行     | `Runnable` = `() -> Unit`                | `Function<Void>`        |
 
-### 扩展函数
+### 扩展函数 <a name="extended"></a>
 
 | 名称             | Kotlin                    | Java                      |
 | :--------------- | :------------------------ | :------------------------ |
@@ -45,12 +52,22 @@
 | isRange          | `Comparable<T>.isRange`   | `CommonKt.isRange`        |
 | isOrRange        | `Comparable<T>.isOrRange` | `CommonKt.isOrRange`      |
 
-### 委托
+### 委托属性 <a name="delegates"></a>
 
 | 名称               | Kotlin                  | Java                          |
 | :----------------- | :---------------------- | :---------------------------- |
 | lazyClass          | `by lazyClass`          | `CommonKt.lazyClass`          |
 | lazyAnyClass       | `by lazyAnyClass`       | `CommonKt.lazyAnyClass`       |
 | lazyAnyOrNullClass | `by lazyAnyOrNullClass` | `CommonKt.lazyAnyOrNullClass` |
+
+### 工具类 <a name="tools"></a>
+
+| 名称            | Kotlin  | Java |
+| :-------------- | :------ | :--- |
+| Enums           | `见详情` | `同` |
+| Builder         | `见详情` | `同` |
+| Valuable        | `见详情` | `同` |
+| IteratorChain   | `见详情` | `同` |
+| ComparisonChain | `见详情` | `同` |
 
 #### [回到顶部](#commons)
