@@ -25,16 +25,16 @@
 
 ## 类型别名
 
-| 名称       | Kotlin (LDK = Kotlin)                    | Java                    |
-| :--------: | :-------------------------------------- | :----------------------- |
-| [谓词](#谓词)       | `Predicate<T>` = `(T) -> Boolean`        | `Function1<T, Boolean>` |
-| 函数       | `Function<T, R>` = `(T) -> R`            | `Function1<T, R>`       |
-| 双参函数   | `BiFunction<T, U, R>` = `(T, U) -> R`    | `Function2<T, U, R>`    |
-| 消费者     | `Consumer<T>` = `(T) -> Unit`            | `Function1<T, Unit>`    |
-| 应用器     | `Applicator<T>` = `T.() -> Unit`         | `Function1<T, Unit>`    |
-| 应用器函数 | `ApplicatorFunction<T, R>` = `T.() -> R` | `Function1<T, R>`       |
-| 可回调     | `Callable<T>` = `() -> T`                | `Function<T>`           |
-| 可运行     | `Runnable` = `() -> Unit`                | `Function<Void>`        |
+| 名称                    | Kotlin (LDK = Kotlin)                    | Java (Kotlin)           |
+| :---------------------: | :--------------------------------------- | :---------------------- |
+| [谓词](#谓词)            | `Predicate<T>` = `(T) -> Boolean`        | `Function1<T, Boolean>` |
+| [函数](#函数)            | `Function<T, R>` = `(T) -> R`            | `Function1<T, R>`       |
+| [双参函数](#双参函数)    | `BiFunction<T, U, R>` = `(T, U) -> R`    | `Function2<T, U, R>`    |
+| [消费者](#消费者)        | `Consumer<T>` = `(T) -> Unit`            | `Function1<T, Unit>`    |
+| [应用器](#应用器)        | `Applicator<T>` = `T.() -> Unit`         | `Function1<T, Unit>`    |
+| [应用器函数](#应用器函数) | `ApplicatorFunction<T, R>` = `T.() -> R` | `Function1<T, R>`       |
+| [可回调](可回调)         | `Callable<T>` = `() -> T`                | `Function<T>`           |
+| [可运行](可运行)         | `Runnable` = `() -> Unit`                | `Function<Void>`        |
 
 ### 谓词
 
@@ -43,15 +43,14 @@
 > 在 `LDK` 中，为 `Predicate<T>`。<br />
 > 在 `Kotlin` 中，为 `(T) -> Boolean`。<br />
 > 在 `Java` 中，为 `Function1<T, Boolean>`。<br />
-> 在 `Java 8` 中，为 `java.util.function.Predicate<T>`。
+> 在 `Java 8` 中，是 `java.util.function.Predicate<T>`。
 
 * Kotlin
 ```kotlin
 val multipleOfTwo : Predicate<Int> = { v -> v % 2 == 0 }
 listOf(1, 2, 3, 4, 5)
   .filter(multipleOfTwo)
-  .forEach { println(it) }
-// 1, 3, 5
+  .forEach { println(it) } // 1, 3, 5
 ```
 
 * Java
@@ -59,8 +58,7 @@ listOf(1, 2, 3, 4, 5)
 Function1<Integer, Boolean> multipleOfTwo = (v) -> v % 2 == 0;
 List<Integer> list = CollectionsKt.listOf(1, 2, 3, 4, 5);
 list = CollectionsKt.filter(list, multipleOfTwo);
-list.forEach(System.out::println);
-// 1, 3, 5
+list.forEach(System.out::println); // 1, 3, 5
 ```
 
 ## 扩展函数
