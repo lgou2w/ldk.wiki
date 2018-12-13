@@ -11,7 +11,7 @@
   * [Coroutines](https://github.com/lgou2w/ldk/wiki/Coroutines)
 * Bukkit
   * [Commons](https://github.com/lgou2w/ldk/wiki/BukkitCommons)
-  * [Compatibility](https://github.com/lgou2w/ldk/wiki/Compatibilities-CN)
+  * [Compatibility](https://github.com/lgou2w/ldk/wiki/Compatibilities)
   * [Depends](https://github.com/lgou2w/ldk/wiki/Depends)
   * [Commands](https://github.com/lgou2w/ldk/wiki/Commands)
   * [Gui](https://github.com/lgou2w/ldk/wiki/Guis)
