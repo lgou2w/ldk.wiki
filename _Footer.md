@@ -1,1 +1,1 @@
-[Install](https://github.com/lgou2w/ldk/wiki/Install) - [FAQ](https://github.com/lgou2w/ldk/wiki/FAQ) / [安装](https://github.com/lgou2w/ldk/wiki/Install-CN) - [常见问题](https://github.com/lgou2w/ldk/wiki/FAQ-CN)
+[Install](https://github.com/lgou2w/ldk/wiki/Install) - [Features](https://github.com/lgou2w/ldk/wiki/Features) - [FAQ](https://github.com/lgou2w/ldk/wiki/FAQ) / [安装](https://github.com/lgou2w/ldk/wiki/Install-CN) - [功能特性](https://github.com/lgou2w/ldk/wiki/Features-CN) - [常见问题](https://github.com/lgou2w/ldk/wiki/FAQ-CN)
