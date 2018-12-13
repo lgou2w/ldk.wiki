@@ -18,16 +18,16 @@
 
 ## 目录
 
-* [类型别名](#aliases)
-* [扩展函数](#extended)
-* [委托属性](#delegates)
-* [工具类](#tools)
+* [类型别名](#类型别名)
+* [扩展函数](#扩展函数)
+* [委托属性](#委托属性)
+* [工具类](#工具类)
 
-### 类型别名 <a name="aliases"></a>
+## 类型别名
 
 | 名称       | Kotlin (LDK = Kotlin)                    | Java                    |
 | :--------: | :-------------------------------------- | :----------------------- |
-| 谓词       | `Predicate<T>` = `(T) -> Boolean`        | `Function1<T, Boolean>` |
+| [谓词](#谓词)       | `Predicate<T>` = `(T) -> Boolean`        | `Function1<T, Boolean>` |
 | 函数       | `Function<T, R>` = `(T) -> R`            | `Function1<T, R>`       |
 | 双参函数   | `BiFunction<T, U, R>` = `(T, U) -> R`    | `Function2<T, U, R>`    |
 | 消费者     | `Consumer<T>` = `(T) -> Unit`            | `Function1<T, Unit>`    |
@@ -36,7 +36,34 @@
 | 可回调     | `Callable<T>` = `() -> T`                | `Function<T>`           |
 | 可运行     | `Runnable` = `() -> Unit`                | `Function<Void>`        |
 
-### 扩展函数 <a name="extended"></a>
+### 谓词
+
+> `Predicate<T>` 表示一个参数 `T` 的谓词（布尔值函数）。
+
+> 在 `LDK` 中，为 `Predicate<T>`。<br />
+> 在 `Kotlin` 中，为 `(T) -> Boolean`。<br />
+> 在 `Java` 中，为 `Function1<T, Boolean>`。<br />
+> 在 `Java 8` 中，为 `java.util.function.Predicate<T>`。
+
+* Kotlin
+```kotlin
+val multipleOfTwo : Predicate<Int> = { v -> v % 2 == 0 }
+listOf(1, 2, 3, 4, 5)
+  .filter(multipleOfTwo)
+  .forEach { println(it) }
+// 1, 3, 5
+```
+
+* Java
+```java
+Function1<Integer, Boolean> multipleOfTwo = (v) -> v % 2 == 0;
+List<Integer> list = CollectionsKt.listOf(1, 2, 3, 4, 5);
+list = CollectionsKt.filter(list, multipleOfTwo);
+list.forEach(System.out::println);
+// 1, 3, 5
+```
+
+## 扩展函数
 
 | 名称             | Kotlin                    | Java                      |
 | :--------------- | :------------------------ | :------------------------ |
@@ -52,7 +79,7 @@
 | isRange          | `Comparable<T>.isRange`   | `CommonKt.isRange`        |
 | isOrRange        | `Comparable<T>.isOrRange` | `CommonKt.isOrRange`      |
 
-### 委托属性 <a name="delegates"></a>
+## 委托属性
 
 | 名称               | Kotlin                  | Java                          |
 | :----------------- | :---------------------- | :---------------------------- |
@@ -60,7 +87,7 @@
 | lazyAnyClass       | `by lazyAnyClass`       | `CommonKt.lazyAnyClass`       |
 | lazyAnyOrNullClass | `by lazyAnyOrNullClass` | `CommonKt.lazyAnyOrNullClass` |
 
-### 工具类 <a name="tools"></a>
+## 工具类
 
 | 名称            | Kotlin  | Java |
 | :-------------- | :------ | :--- |
