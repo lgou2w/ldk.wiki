@@ -115,12 +115,12 @@ listOf(1, 2, 3, 4, 5)
 
 * Java
 ```java
-Function1<Integer, Unit> transform = (v) -> {
+Function1<Integer, Unit> print = (v) -> {
   System.out.println(v);
   return Unit.INSTANCE;
 };
 List<Integer> list = CollectionsKt.listOf(1, 2, 3, 4, 5);
-CollectionsKt.forEach(list, transform); // 1, 2, 3, 4, 5
+CollectionsKt.forEach(list, print); // 1, 2, 3, 4, 5
 ```
 
 ### 应用器
