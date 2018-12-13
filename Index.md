@@ -5,5 +5,4 @@
 ## Getting Started
 
 * [Install](https://github.com/lgou2w/ldk/wiki/Install)
-* [Develop](https://github.com/lgou2w/ldk/wiki/Develop)
 * [Features](https://github.com/lgou2w/ldk/wiki/Features)
