@@ -11,7 +11,7 @@
 * 模块信息
 ```xml
 <module>
-  <groupId>com.github.lgou2w.ldk</groupId>
+  <groupId>com.lgou2w</groupId>
   <artifactId>ldk-common</artifactId>
 </module>
 ```
