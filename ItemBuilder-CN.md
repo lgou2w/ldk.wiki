@@ -102,12 +102,18 @@ ItemStack stack = ItemBuilder.of(Material.APPLE, 1, 0) // 铁剑
 
 | 名称            | 类型              | 只读    | 可空    | 说明                         |
 | :-------------- | :--------------- | :------ | :------ | :-------------------------- |
-| `tag`           | `NBTTagCompound` | `true`  | `false` | `当前物品栈的标签对象`        |
+| **`tag`**       | `NBTTagCompound` | `true`  | `false` | `当前物品栈的标签对象`        |
 | `material`      | `Material`       | `true`  | `false` | `当前物品栈的材料类型`        |
 | `maxDurability` | `Int`            | `true`  | `false` | `当前物品栈材料的最大耐久度`   |
 | `maxStackSize`  | `Int`            | `true`  | `false` | `当前物品栈材料的最大堆叠大小` |
 | `count`         | `Int`            | `false` | `false` | `当前物品栈的数量`            |
 
 * 函数
+
+| 名称            |   返回类型     | 参数                         | 说明                             |
+| :-------------- | :------------ | :--------------------------- | :------------------------------ |
+| **`build`**     | `ItemStack`   | N/A                          | `构建物品栈对象并返回`            |
+| **`reBuilder`** | `ItemBuilder` | `Material, Int, Int`         | `以给定参数重建一个物品构建者对象` |
+| `getCount`      | `ItemBuilder` | `(ItemBuilder, Int) -> Unit` | `获取当前物品栈的数量`            |
 
 #### [回到顶部](#itemBuilder)
