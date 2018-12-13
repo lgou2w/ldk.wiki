@@ -102,7 +102,7 @@ mvn clean package
 
 > 强烈推荐使用此方式。
 
-Maven
+* Maven
 ```xml
 <dependency>
   <groupId>com.github.lgou2w.ldk</groupId>
@@ -112,7 +112,7 @@ Maven
 </dependency>
 ```
 
-Gradle
+* Gradle
 ```groovy
 dependencies {
   // ${versin} 依赖的版本号
