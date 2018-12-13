@@ -33,12 +33,12 @@
 | [消费者](#消费者)        | `Consumer<T>` = `(T) -> Unit`            | `Function1<T, Unit>`    |
 | [应用器](#应用器)        | `Applicator<T>` = `T.() -> Unit`         | `Function1<T, Unit>`    |
 | [应用器函数](#应用器函数) | `ApplicatorFunction<T, R>` = `T.() -> R` | `Function1<T, R>`       |
-| [可回调](#可回调)        | `Callable<T>` = `() -> T`                | `Function<T>`           |
-| [可运行](#可运行)        | `Runnable` = `() -> Unit`                | `Function<Unit>`        |
+| [可回调](#可回调)        | `Callable<T>` = `() -> T`                | `Function0<T>`           |
+| [可运行](#可运行)        | `Runnable` = `() -> Unit`                | `Function0<Unit>`        |
 
 ### 谓词
 
-> `Predicate<T>` 表示一个参数 `T` 的谓词（布尔值函数）。
+**`Predicate<T>` 表示一个参数 `T` 的谓词（布尔值函数）。**
 
 > 在 `LDK` 中，为 `Predicate<T>`。<br />
 > 在 `Kotlin` 中，为 `(T) -> Boolean`。<br />
@@ -63,7 +63,7 @@ list.forEach(System.out::println); // 1, 3, 5
 
 ### 函数
 
-> `Function<T, R>` 表示接受一个参数 `T` 并生成结果 `R` 的函数。
+**`Function<T, R>` 表示接受一个参数 `T` 并生成结果 `R` 的函数。**
 
 > 在 `LDK` 中，为 `Function<T, R>`。<br />
 > 在 `Kotlin` 中，为 `(T) -> R`。<br />
@@ -88,7 +88,7 @@ list.forEach(System.out::println); // 1, 4, 9, 16, 25
 
 ### 双参函数
 
-> `BiFunction<T, U, R>` 表示接受两个参数 `T` 和 `U` 并生成结果 `R` 的函数。这是 [函数](#函数) 的双重专业化。
+**`BiFunction<T, U, R>` 表示接受两个参数 `T` 和 `U` 并生成结果 `R` 的函数。这是 [函数](#函数) 的双重专业化。**
 
 > 在 `LDK` 中，为 `BiFunction<T, U, R>`。<br />
 > 在 `Kotlin` 中，为 `(T, U) -> R`。<br />
@@ -99,7 +99,7 @@ list.forEach(System.out::println); // 1, 4, 9, 16, 25
 
 ### 消费者
 
-> `Consumer<T>` 
+**`Consumer<T>` 表示接受单个输入参数 `T` 并且不返回任何结果的操作。**
 
 > 在 `LDK` 中，为 `Consumer<T>`。<br />
 > 在 `Kotlin` 中，为 `(T) -> Unit`。<br />
@@ -122,6 +122,65 @@ Function1<Integer, Unit> transform = (v) -> {
 List<Integer> list = CollectionsKt.listOf(1, 2, 3, 4, 5);
 CollectionsKt.forEach(list, transform); // 1, 2, 3, 4, 5
 ```
+
+### 应用器
+
+**`Applicator<T>` 表示在作用域使用 `this` 作为参数 `T` 并且不返回任何结果的操作。 **
+
+> 在 `LDK` 中，为 `Applicator<T>`。<br />
+> 在 `Kotlin` 中，为 `T.() -> Unit`。<br />
+> 在 `Java` 中，为 `Function1<T, Unit>`。<br />
+> 在 `Java 8` 中，是 `java.util.function.Function<T, Void>`。
+
+* Kotlin
+```kotlin
+val applicator : Applicator<Int> = { println(this) }
+listOf(1, 2, 3, 4, 5)
+  .forEach(applicator) // 1, 2, 3, 4, 5
+```
+
+* Java 略
+
+### 应用器函数
+
+**`ApplicatorFunction<T, R>` 表示在作用域使用 `this` 作为参数 `T` 并生成结果 `R` 的函数。 **
+
+> 在 `LDK` 中，为 `ApplicatorFunction<T, R>`。<br />
+> 在 `Kotlin` 中，为 `T.() -> R`。<br />
+> 在 `Java` 中，为 `Function1<T, R>`。<br />
+> 在 `Java 8` 中，是 `java.util.function.Function<T, R>`。
+
+* Kotlin
+```kotlin
+val applicator : ApplicatorFunction<Int, Int> = { this + 1 }
+listOf(1, 2, 3, 4, 5)
+  .map(applicator)
+  .forEach { println(it) } // 2, 3, 4, 5, 6
+```
+
+* Java 略
+
+### 可回调
+
+**`Callable<T>` 表示一个具有返回结果 `T` 的回调函数。**
+
+> 在 `LDK` 中，为 `Callable<T>`。<br />
+> 在 `Kotlin` 中，为 `() -> T`。<br />
+> 在 `Java` 中，为 `Function0<T>`。<br />
+> 在 `Java 8` 中，是 `java.util.concurrent.Callable<T>`。
+
+* 略
+
+### 可运行
+
+**`Runnable` 表示一个可被直接运行的函数。**
+
+> 在 `LDK` 中，为 `Runnable`。<br />
+> 在 `Kotlin` 中，为 `() -> Unit`。<br />
+> 在 `Java` 中，为 `Function0<Unit>`。<br />
+> 在 `Java 8` 中，是 `java.lang.Runnable`。
+
+* 略
 
 ## 扩展函数
 
