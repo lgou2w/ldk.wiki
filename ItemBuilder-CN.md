@@ -22,6 +22,7 @@
 
 * [结构](#结构)
 * [例子](#例子)
+* [条件函数](#条件函数)
 * [通用](#通用)
   * [耐久度](#物品耐久度)
   * [自定义名称](#自定义名称)
@@ -94,6 +95,10 @@ ItemStack stack = ItemBuilder.of(Material.APPLE, 1, 0) // 铁剑
   .build(); // 构建成 ItemStack 对象
 ```
 
+## 条件函数
+
+> AF<IB, B?> 将会出现在下面一些内容中。它表示 `ApplicatorFunction<ItemBuilder, Boolean?>` 的简写。将当前 `ItemBuilder` 作为 `this` 应用，需要返回一个 `Boolean?` 的结果。表明一个谓词应用器。由于太长比较占表格，所以缩写了，请注意。
+
 ## 通用
 
 > 通用属性表示可以将任何 `Material` 材料类型的物品栈应用。
@@ -110,12 +115,12 @@ ItemStack stack = ItemBuilder.of(Material.APPLE, 1, 0) // 铁剑
 
 * 函数
 
-| 名称            | 参数                                             | 说明                                  |
-| :-------------- | :----------------------------------------------- | :----------------------------------- |
-| **`build`**     | N/A                                              | `构建物品栈对象并返回`                 |
-| **`reBuilder`** | `Material, Int, Int`                             | `以给定参数重建物品构建者对象`          |
-| `getCount`      | `(ItemBuilder, Int) -> Unit`                     | `获取当前物品栈的数量`                 |
-| `setCount`      | `Int`                                            | `设置当前物品栈的数量`                 |
-| `setCountIf`    | `Int, ApplicatorFunction<ItemBuilder, Boolean?>` | `如果应用器函数条件成立，设置物品栈数量` |
+| 名称            | 参数                            | 说明                                  |
+| :-------------- | :----------------------------- | :----------------------------------- |
+| **`build`**     | N/A                            | `构建物品栈对象并返回`                 |
+| **`reBuilder`** | `Material, Int, Int`           | `以给定参数重建物品构建者对象`          |
+| `getCount`      | `(ItemBuilder, Int) -> Unit`   | `获取当前物品栈的数量`                 |
+| `setCount`      | `Int`                          | `设置当前物品栈的数量`                 |
+| `setCountIf`    | `Int,`[`AF<IB, B?>`](#条件函数) | `如果应用器函数条件成立，设置物品栈数量` |
 
 #### [回到顶部](#itemBuilder)
