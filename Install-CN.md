@@ -98,4 +98,47 @@ mvn clean package
 
 **具体包含了哪些常用模块，可以到这里 [`ldk-bukkit-plugin/pom.xml#L28-L113`](https://github.com/lgou2w/ldk/blob/develop/ldk-bukkit/ldk-bukkit-plugin/pom.xml#L28-L113) 查看。**
 
+### 使用项目依赖管理
+
+> 强烈推荐使用此方式。
+
+Maven
+```xml
+<dependency>
+  <groupId>com.github.lgou2w.ldk</groupId>
+  <artifactId>ldk-bukkit-plugin</artifactId>
+  <version>${version}</version> <!-- 依赖的版本号，例如 0.1.7-rc -->
+  <scope>provided</scope> <!-- 使用 provided 方式和 LDK 插件运行时 -->
+</dependency>
+```
+
+Gradle
+```groovy
+dependencies {
+  // ${versin} 依赖的版本号
+  // 使用 implementation 方式和 LDK 插件运行时
+  implementation 'com.github.lgou2w.ldk:ldk-bukkit-plugin:${version}'
+}
+```
+
+### 使用本地依赖库
+
+> 这种方式和集成开发环境一样，只不过依赖的就是 `LDK` 已构建好的 `Bukkit` 运行时归档库罢了。操作方式就是从 [`Releases`](https://github.com/lgou2w/ldk/releases) 内下载，然后给开发工具添加依赖即可。
+
+### 最后
+
+1. 给您的 `Bukkit` 插件的 `plugin.yml` 添加 `LDK` 依赖。
+
+```yml
+name: 你的插件名
+main: 你的插件主类
+version: 你的插件版本
+depend: [LDK] # 添加 LDK 依赖
+...
+```
+
+2. 编译并打包您的插件。
+3. 下载 [`Releases`](https://github.com/lgou2w/ldk/releases) 已构建好的 `LDK` 插件运行时。
+4. 最后将 `LDK` 插件运行时和您的已编译插件放到服务端 `plugins` 内即可。
+
 #### [回到顶部](#install)
