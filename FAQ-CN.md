@@ -6,16 +6,19 @@
 
 ## 目录
 
-* [未找到 `Kotlin/xxx` 类错误](#kotlin_no_class_def)
+* [如何下载 `LDK` 插件运行时？](#ldk_bukkit_downloadq)
+* [未找到 `Kotlin/xxx` 类错误？](#kotlin_no_class_def)
 
-### 未找到 `Kotlin/xxx` 类错误 <a name="kotlin_no_class_def"></a>
+### 如何下载 `LDK` 插件运行时？<a name="ldk_bukkit_download"></a>
 
-Q: 项目运行出现 `Exception in thread "main" java.lang.NoClassDefFoundError: kotlin/xxx` 错误？
+问：我该从哪里如何下载到 `LDK` 插件运行时？
 
-A: `LDK` 整个项目都是基于 `Kotlin` 语言开发的。所以您的项目需要包含 `kotlin-stdlib` 运行库。
+答：您可以从这里 [Releases](https://github.com/lgou2w/ldk/releases/latest) 或这里 [Jenkins](http://www.soulbound.me/job/ldk/lastSuccessfulBuild/artifact/) 下载已构建好的归档。
 
-### Foo
+### 未找到 `Kotlin/xxx` 类错误？ <a name="kotlin_no_class_def"></a>
 
-### Bar
+问: 项目运行出现 `Exception in thread "main" java.lang.NoClassDefFoundError: kotlin/xxx` 错误？
+
+答: `LDK` 整个项目都是基于 `Kotlin` 语言开发的。所以您的项目需要包含 `kotlin-stdlib` 运行库。
 
 #### [回到顶部](#faq)
