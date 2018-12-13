@@ -25,7 +25,7 @@
 
 ## 类型别名
 
-| 名称                    | Kotlin (LDK = Kotlin)                    | Java (Kotlin)           |
+| 名称                    | Kotlin (LDK = Kotlin)                    | Java (kotlin-stdlib)    |
 | :---------------------: | :--------------------------------------- | :---------------------- |
 | [谓词](#谓词)            | `Predicate<T>` = `(T) -> Boolean`        | `Function1<T, Boolean>` |
 | [函数](#函数)            | `Function<T, R>` = `(T) -> R`            | `Function1<T, R>`       |
@@ -33,8 +33,8 @@
 | [消费者](#消费者)        | `Consumer<T>` = `(T) -> Unit`            | `Function1<T, Unit>`    |
 | [应用器](#应用器)        | `Applicator<T>` = `T.() -> Unit`         | `Function1<T, Unit>`    |
 | [应用器函数](#应用器函数) | `ApplicatorFunction<T, R>` = `T.() -> R` | `Function1<T, R>`       |
-| [可回调](可回调)         | `Callable<T>` = `() -> T`                | `Function<T>`           |
-| [可运行](可运行)         | `Runnable` = `() -> Unit`                | `Function<Void>`        |
+| [可回调](#可回调)        | `Callable<T>` = `() -> T`                | `Function<T>`           |
+| [可运行](#可运行)        | `Runnable` = `() -> Unit`                | `Function<Unit>`        |
 
 ### 谓词
 
@@ -59,6 +59,68 @@ Function1<Integer, Boolean> multipleOfTwo = (v) -> v % 2 == 0;
 List<Integer> list = CollectionsKt.listOf(1, 2, 3, 4, 5);
 list = CollectionsKt.filter(list, multipleOfTwo);
 list.forEach(System.out::println); // 1, 3, 5
+```
+
+### 函数
+
+> `Function<T, R>` 表示接受一个参数 `T` 并生成结果 `R` 的函数。
+
+> 在 `LDK` 中，为 `Function<T, R>`。<br />
+> 在 `Kotlin` 中，为 `(T) -> R`。<br />
+> 在 `Java` 中，为 `Function1<T, R>`。<br />
+> 在 `Java 8` 中，是 `java.util.function.Function<T, R>`。
+
+* Kotlin
+```kotlin
+val transform : Function<Int, Int> = { v -> v * v }
+listOf(1, 2, 3, 4, 5)
+  .map(transform)
+  .forEach { println(it) } // 1, 4, 9, 16, 25
+```
+
+* Java
+```java
+Function1<Integer, Integer> transform = (v) -> v * v;
+List<Integer> list = CollectionsKt.listOf(1, 2, 3, 4, 5);
+list = CollectionsKt.map(list, transform);
+list.forEach(System.out::println); // 1, 4, 9, 16, 25
+```
+
+### 双参函数
+
+> `BiFunction<T, U, R>` 表示接受两个参数 `T` 和 `U` 并生成结果 `R` 的函数。这是 [函数](#函数) 的双重专业化。
+
+> 在 `LDK` 中，为 `BiFunction<T, U, R>`。<br />
+> 在 `Kotlin` 中，为 `(T, U) -> R`。<br />
+> 在 `Java` 中，为 `Function2<T, U, R>`。<br />
+> 在 `Java 8` 中，是 `java.util.function.BiFunction<T, U, R>`。
+
+* 略
+
+### 消费者
+
+> `Consumer<T>` 
+
+> 在 `LDK` 中，为 `Consumer<T>`。<br />
+> 在 `Kotlin` 中，为 `(T) -> Unit`。<br />
+> 在 `Java` 中，为 `Function1<T, Unit>`。<br />
+> 在 `Java 8` 中，是 `java.util.function.Function<T, Void>`。
+
+* Kotlin
+```kotlin
+val print : Consumer<Int> = { v -> println(v) }
+listOf(1, 2, 3, 4, 5)
+  .forEach(print) // 1, 2, 3, 4, 5
+```
+
+* Java
+```java
+Function1<Integer, Unit> transform = (v) -> {
+  System.out.println(v);
+  return Unit.INSTANCE;
+};
+List<Integer> list = CollectionsKt.listOf(1, 2, 3, 4, 5);
+CollectionsKt.forEach(list, transform); // 1, 2, 3, 4, 5
 ```
 
 ## 扩展函数
