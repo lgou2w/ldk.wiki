@@ -5,5 +5,4 @@
 ## 入门
 
 * [安装](https://github.com/lgou2w/ldk/wiki/Install-CN)
-* [开发](https://github.com/lgou2w/ldk/wiki/Develop-CN)
 * [功能特性](https://github.com/lgou2w/ldk/wiki/Features-CN)
