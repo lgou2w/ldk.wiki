@@ -14,7 +14,7 @@
 
 ## 基础
 
-> 相对 `LDK` 而言，它其实是一个开发套件依赖库。如果您是基于 `Bukkit` 插件开发的话请参阅 [Bukkit](#bukkit) 安装。需要注意的是，`LDK` 整个项目都是基于 `Kotlin` 语言开发的。所以如果你的项目是 `Java` 或者其他请注意 `shaded kotlin-stdlib` 依赖库。
+> 相对 `LDK` 而言，它其实是一个开发套件依赖库。需要注意的是，`LDK` 整个项目都是基于 `Kotlin` 语言开发的。所以如果你的项目是 `Java` 或者其他请注意 `shaded kotlin-stdlib` 依赖库。如果您是基于 `Bukkit` 插件开发的话请参阅 [Bukkit](#bukkit) 安装。
 
 ### 项目依赖管理
 
