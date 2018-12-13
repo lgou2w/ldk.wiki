@@ -94,4 +94,20 @@ ItemStack stack = ItemBuilder.of(Material.APPLE, 1, 0) // 铁剑
   .build(); // 构建成 ItemStack 对象
 ```
 
+## 通用
+
+> 通用属性表示可以将任何 `Material` 材料类型的物品栈应用。
+
+* 属性
+
+| 名称            | 类型              | 只读    | 可空    | 说明                         |
+| :-------------- | :--------------- | :------ | :------ | :-------------------------- |
+| `tag`           | `NBTTagCompound` | `true`  | `false` | `当前物品栈的标签对象`        |
+| `material`      | `Material`       | `true`  | `false` | `当前物品栈的材料类型`        |
+| `maxDurability` | `Int`            | `true`  | `false` | `当前物品栈材料的最大耐久度`   |
+| `maxStackSize`  | `Int`            | `true`  | `false` | `当前物品栈材料的最大堆叠大小` |
+| `count`         | `Int`            | `false` | `false` | `当前物品栈的数量`            |
+
+* 函数
+
 #### [回到顶部](#itemBuilder)
