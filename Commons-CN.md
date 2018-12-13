@@ -88,7 +88,7 @@ list.forEach(System.out::println); // 1, 4, 9, 16, 25
 
 ### 双参函数
 
-**`BiFunction<T, U, R>` 表示接受两个参数 `T` 和 `U` 并生成结果 `R` 的函数。这是 [函数](#函数) 的双重专业化。**
+**`BiFunction<T, U, R>` 表示接受两个参数 `T` 和 `U` 并生成结果 `R` 的函数。**
 
 > 在 `LDK` 中，为 `BiFunction<T, U, R>`。<br />
 > 在 `Kotlin` 中，为 `(T, U) -> R`。<br />
@@ -125,7 +125,7 @@ CollectionsKt.forEach(list, transform); // 1, 2, 3, 4, 5
 
 ### 应用器
 
-**`Applicator<T>` 表示在作用域使用 `this` 作为参数 `T` 并且不返回任何结果的操作。 **
+**`Applicator<T>` 表示在作用域使用 `this` 作为参数 `T` 并且不返回任何结果的操作。**
 
 > 在 `LDK` 中，为 `Applicator<T>`。<br />
 > 在 `Kotlin` 中，为 `T.() -> Unit`。<br />
@@ -143,7 +143,7 @@ listOf(1, 2, 3, 4, 5)
 
 ### 应用器函数
 
-**`ApplicatorFunction<T, R>` 表示在作用域使用 `this` 作为参数 `T` 并生成结果 `R` 的函数。 **
+**`ApplicatorFunction<T, R>` 表示在作用域使用 `this` 作为参数 `T` 并生成结果 `R` 的函数。**
 
 > 在 `LDK` 中，为 `ApplicatorFunction<T, R>`。<br />
 > 在 `Kotlin` 中，为 `T.() -> R`。<br />
