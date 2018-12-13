@@ -50,7 +50,7 @@
 val multipleOfTwo : Predicate<Int> = { v -> v % 2 == 0 }
 listOf(1, 2, 3, 4, 5)
   .filter(multipleOfTwo)
-  .forEach { println(it) } // 1, 3, 5
+  .forEach { println(it) } // 2, 4
 ```
 
 * Java
@@ -58,7 +58,7 @@ listOf(1, 2, 3, 4, 5)
 Function1<Integer, Boolean> multipleOfTwo = (v) -> v % 2 == 0;
 List<Integer> list = CollectionsKt.listOf(1, 2, 3, 4, 5);
 list = CollectionsKt.filter(list, multipleOfTwo);
-list.forEach(System.out::println); // 1, 3, 5
+list.forEach(System.out::println); // 2, 4
 ```
 
 ### 函数
