@@ -4,9 +4,17 @@
 
 **<p align="center">一个多平台的 lgou2w 开发套件.</p>**
 
-## 目录
+## 公用扩展
 
-* 类型别名
+> 公用扩展是 `LDK` 中最基本的模块，其他高阶模块基本都会使用。并且一些内联函数、扩展函数都会使用这些类型别名，来实现函数式编程。
+
+* 模块信息
+```javascript
+const module = 'ldk-common';
+const path = 'https://github.com/lgou2w/ldk/tree/develop/ldk-common';
+```
+
+### 类型别名
 
 | 别名       | Kotlin （LDK = Kotlin）                  | Java （在 Kotlin 中）    |
 | :--------: | :-------------------------------------- | :----------------------- |
@@ -19,6 +27,6 @@
 | 可回调     | `Callable<T>` = `() -> T`                | `Function<T>`           |
 | 可运行     | `Runnable` = `() -> Unit`                | `Function<Void>`        |
 
-* 扩展函数
+### 扩展函数
 
 #### [回到顶部](#commons)
