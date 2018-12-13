@@ -6,7 +6,7 @@
 
 ## 目录
 
-* [如何下载 `LDK` 插件运行时？](#ldk_bukkit_downloadq)
+* [如何下载 `LDK` 插件运行时？](#ldk_bukkit_download)
 * [未找到 `kotlin/xxx` 类错误？](#kotlin_no_class_def)
 
 ### 如何下载 `LDK` 插件运行时？<a name="ldk_bukkit_download"></a>
