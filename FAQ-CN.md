@@ -17,7 +17,7 @@
 
 ### 未找到 `kotlin/xxx` 类错误？ <a name="kotlin_no_class_def"></a>
 
-问：项目运行出现 `Exception in thread "main" java.lang.NoClassDefFoundError: kotlin/xxx` 错误？
+问：项目出现 `Exception in thread "main" java.lang.NoClassDefFoundError: kotlin/xxx` 错误？
 
 答：`LDK` 整个项目都是基于 [`Kotlin`](https://kotlinlang.org) 语言开发的。所以您的项目需要包含 `kotlin-stdlib` 运行库。
 
