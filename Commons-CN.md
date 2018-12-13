@@ -6,17 +6,19 @@
 
 ## 公用扩展
 
-> 公用扩展是 `LDK` 中最基本的模块，其他高阶模块基本都会使用。并且一些内联函数、扩展函数都会使用这些类型别名，来实现函数式编程。
+> 公用扩展是 `LDK` 中最基本的模块，其他高阶模块基本都会依赖使用。并且一些内联函数、扩展函数都会使用这些类型别名，来实现函数式编程。
 
 * 模块信息
-```javascript
-const module = 'ldk-common';
-const path = 'https://github.com/lgou2w/ldk/tree/develop/ldk-common';
+```xml
+<module>
+  <groupId>com.github.lgou2w.ldk</groupId>
+  <artifactId>ldk-common</artifactId>
+</module>
 ```
 
 ### 类型别名
 
-| 别名       | Kotlin （LDK = Kotlin）                  | Java （在 Kotlin 中）    |
+| 名称       | Kotlin (LDK = Kotlin)                    | Java                    |
 | :--------: | :-------------------------------------- | :----------------------- |
 | 谓词       | `Predicate<T>` = `(T) -> Boolean`        | `Function1<T, Boolean>` |
 | 函数       | `Function<T, R>` = `(T) -> R`            | `Function1<T, R>`       |
@@ -28,5 +30,27 @@ const path = 'https://github.com/lgou2w/ldk/tree/develop/ldk-common';
 | 可运行     | `Runnable` = `() -> Unit`                | `Function<Void>`        |
 
 ### 扩展函数
+
+| 名称             | Kotlin                    | Java                      |
+| :--------------- | :------------------------ | :------------------------ |
+| notNull          | `T?.notNull`              | `CommonKt.notNull`        |
+| applyIfNotNull   | `T?.applyIfNotNull`       | `CommonKt.applyIfNotNull` |
+| letIfNotNull     | `T?.letIfNotNull`         | `CommonKt.letIfNotNull`   |
+| isTrue           | `Boolean?.isTrue`         | `CommonKt.isTrue`         |
+| isFalse          | `Boolean?.isFalse`        | `CommonKt.isFalse`        |
+| orTrue           | `Boolean?.orTrue`         | `CommonKt.orTrue`         |
+| orFalse          | `Boolean?.orFalse`        | `CommonKt.orFalse`        |
+| isLater          | `Comparable<T>.isLater`   | `CommonKt.isLater`        |
+| isOrLater        | `Comparable<T>.isOrLater` | `CommonKt.isOrLater`      |
+| isRange          | `Comparable<T>.isRange`   | `CommonKt.isRange`        |
+| isOrRange        | `Comparable<T>.isOrRange` | `CommonKt.isOrRange`      |
+
+### 委托
+
+| 名称               | Kotlin                  | Java                          |
+| :----------------- | :---------------------- | :---------------------------- |
+| lazyClass          | `by lazyClass`          | `CommonKt.lazyClass`          |
+| lazyAnyClass       | `by lazyAnyClass`       | `CommonKt.lazyAnyClass`       |
+| lazyAnyOrNullClass | `by lazyAnyOrNullClass` | `CommonKt.lazyAnyOrNullClass` |
 
 #### [回到顶部](#commons)
