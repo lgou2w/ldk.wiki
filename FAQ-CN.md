@@ -10,9 +10,9 @@
 
 ### 未找到 `Kotlin/xxx` 类错误 <a name="kotlin_no_class_def"></a>
 
-Q: 项目打包运行出现 `Exception in thread "main" java.lang.NoClassDefFoundError: kotlin/xxx` 错误？
+Q: 项目运行出现 `Exception in thread "main" java.lang.NoClassDefFoundError: kotlin/xxx` 错误？
 
-A: 注意，`LDK` 整个项目都是基于 `Kotlin` 语言开发的。所以您的项目需要包含 `kotlin-stdlib` 运行库。
+A: `LDK` 整个项目都是基于 `Kotlin` 语言开发的。所以您的项目需要包含 `kotlin-stdlib` 运行库。
 
 ### Foo
 
