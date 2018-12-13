@@ -6,6 +6,8 @@
 
 ## 物品构建
 
+> 物品构建是自从 `MoonLake` 核心插件一直以来的一个重大意义工具类。原生基于 `ItemStack` 的 `NBT` 标签操作，而不是像 `Bukkit` 那样的 `ItemMeta`。值得一提的是 `LDK` 的 `ItemBuilder` 包装了几乎所有 `ItemMeta` 的操作函数。当然包括它的子类，而且具有跨 `Bukkit` 版本的兼容性。何不尝试一下呢？见[`例子`](#例子)。
+
 * 模块信息
 ```xml
 <module>
@@ -14,6 +16,51 @@
 </module>
 ```
 
-`import com.lgou2w.ldk.bukkit.common.item.ItemBuilder`
+`import com.lgou2w.ldk.bukkit.item.ItemBuilder`
+
+## 目录
+
+* [结构](#结构)
+* [例子](#例子)
+* [通用函数](#通用函数)
+* [物品耐久度](#物品耐久度)
+
+## 结构
+
+| 名称 | 类型 | 超类 | 可被继承 |
+| :------------------ | :---------- | :---------------- | :------ |
+| `ItemBuilder`       | `interface` | `Builder`         | `true`  |
+| `ItemBuilderBase`   | `abstract`  | `ItemBuilder`     | `true`  |
+| `SimpleItemBuilder` | `class`     | `ItemBuilderBase` | `false` |
+
+## 例子
+
+* Kotlin
+```kotlin
+val itemStack = ItemBuilder.of(Material.IRON_SWORD) // 铁剑
+  .setDisplayName("&6自定义名称".toColor()) // 设置自定义名称
+  .addLore("标签1", "标签2", "标签...") // 添加标签
+  .addEnchantment(Enchantment.SHARPNESS, 3) // 添加附魔（注意，这是 ldk 提供的附魔，具有跨版本兼容
+  .addAttribute(AttributeType.ATTACK_SPEED, Operation.ADD_NUMBER, Slot.MAIN_HAND, 1.2) // 修改攻击速度
+  .setRepairCost(10) // 设置铁砧维修费用
+  .setUnbreakable(true) // 设置不可破坏
+  .decreaseDurability(20) // 减少 20 点耐久值
+  .setCount(3) // 设置数量为 3
+  .build() // 构建成 ItemStack 对象
+```
+
+* Java
+```java
+ItemStack stack = ItemBuilder.of(Material.APPLE, 1, 0) // 铁剑
+  .setDisplayName(ChatKt.toColor("&6自定义名称")) // 设置自定义名称
+  .addLore("标签1", "标签2", "标签...") // 添加标签
+  .addEnchantment(Enchantment.SHARPNESS, 3) // 添加附魔（注意，这是 ldk 提供的附魔，具有跨版本兼容
+  .addAttribute(AttributeType.ATTACK_SPEED, Operation.ADD_NUMBER, Slot.MAIN_HAND, 1.2d, UUID.randomUUID()) // 修改攻击速度
+  .setRepairCost(10) // 设置铁砧维修费用
+  .setUnbreakable(true) // 设置不可破坏
+  .decreaseDurability(20) // 减少 20 点耐久值
+  .setCount(3) // 设置数量为 3
+  .build(); // 构建成 ItemStack 对象
+```
 
 #### [回到顶部](#itemBuilder)
