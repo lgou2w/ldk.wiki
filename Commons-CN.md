@@ -219,6 +219,8 @@ listOf(1, 2, 3, 4, 5)
 | [lazyAnyOrNullClass](#lazyAnyOrNullClass) | `by lazyAnyOrNullClass` | `CommonKt.lazyAnyOrNullClass` |
 
 ### lazyClass
+### lazyAnyClass
+### lazyAnyOrNullClass
 
 ## 工具类
 
