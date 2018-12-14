@@ -59,11 +59,11 @@
 
 > 如果您想继承物品构建，那么您应该继承 `ItemBuilderBase` 抽象类，而不是实现 `ItemBuilder` 接口。
 
-| 名称 | 类型 | 超类 | 可被继承 |
-| :------------------ | :---------- | :---------------- | :------ |
-| `ItemBuilder`       | `interface` | `Builder`         | `true`  |
-| `ItemBuilderBase`   | `abstract`  | `ItemBuilder`     | `true`  |
-| `SimpleItemBuilder` | `class`     | `ItemBuilderBase` | `false` |
+| 名称              | 类型         | 超类              | 可被继承 |
+| :---------------- | :---------- | :---------------- | :-----: |
+| ItemBuilder       | `interface` | `Builder`         | `true`  |
+| ItemBuilderBase   | `abstract`  | `ItemBuilder`     | `true`  |
+| SimpleItemBuilder | `class`     | `ItemBuilderBase` | `false` |
 
 ## 例子
 
@@ -91,27 +91,27 @@ val itemStack = ItemBuilder.of(Material.IRON_SWORD) // 铁剑
 
 ### 属性
 
-| 名称            | 类型              | 只读    | 可空    | 说明                         |
-| :-------------- | :--------------- | :------ | :------ | :-------------------------- |
-| **`tag`**       | `NBTTagCompound` | `true`  | `false` | `当前物品栈的标签对象`        |
-| `material`      | `Material`       | `true`  | `false` | `当前物品栈的材料类型`        |
-| `maxDurability` | `Int`            | `true`  | `false` | `当前物品栈材料的最大耐久度`   |
-| `maxStackSize`  | `Int`            | `true`  | `false` | `当前物品栈材料的最大堆叠大小` |
-| `count`         | `Int`            | `false` | `false` | `当前物品栈的数量`            |
+| 名称          | 类型              | 只读    | 可空    | 说明                       |
+| :------------ | :--------------- | :-----: | :-----: | :------------------------ |
+| **tag**       | `NBTTagCompound` | `true`  | `false` | 当前物品栈的标签对象        |
+| material      | `Material`       | `true`  | `false` | 当前物品栈的材料类型        |
+| maxDurability | `Int`            | `true`  | `false` | 当前物品栈材料的最大耐久度   |
+| maxStackSize  | `Int`            | `true`  | `false` | 当前物品栈材料的最大堆叠大小 |
+| count         | `Int`            | `false` | `false` | 当前物品栈的数量            |
 
 ### 函数
 
-| 名称              | 参数                            | 说明                            |
-| :---------------- | :----------------------------- | :------------------------------ |
-| **`build`**       | N/A                            | `构建物品栈对象并返回`            |
-| **`reBuilder`**   | `Material, Int, Int`           | `以给定参数重建物品构建者对象`     |
-| `getCount`        | `(ItemBuilder, Int) -> Unit`   | `获取当前物品栈的数量`            |
-| `setCount`        | `Int`                          | `设置当前物品栈的数量`            |
-| `setCountIf`      | `Int,`[`AF<IB, B?>`](#条件函数) | `如果条件函数成立，设置物品栈数量` |
-| `increaseCount`   | `Int`                          | `将当前物品栈数量增加给定值`       |
-| `increaseCountIf` | `Int,`[`AF<IB, B?>`](#条件函数) | `如果条件函数成立，增加物品栈数量` |
-| `decreaseCount`   | `Int`                          | `将当前物品栈数量减少给定值`       |
-| `decreaseCountIf` | `Int,`[`AF<IB, B?>`](#条件函数) | `如果条件函数成立，减少物品栈数量` |
+| 名称            | 参数                            | 说明                          |
+| :-------------- | :----------------------------- | :---------------------------- |
+| **build**       | N/A                            | 构建物品栈对象并返回            |
+| **reBuilder**   | `Material, Int, Int`           | 以给定参数重建物品构建者对象     |
+| getCount        | `(ItemBuilder, Int) -> Unit`   | 获取当前物品栈的数量            |
+| setCount        | `Int`                          | 设置当前物品栈的数量            |
+| setCountIf      | `Int,`[`AF<IB, B?>`](#条件函数) | 如果条件函数成立，设置物品栈数量 |
+| increaseCount   | `Int`                          | 将当前物品栈数量增加给定值       |
+| increaseCountIf | `Int,`[`AF<IB, B?>`](#条件函数) | 如果条件函数成立，增加物品栈数量 |
+| decreaseCount   | `Int`                          | 将当前物品栈数量减少给定值       |
+| decreaseCountIf | `Int,`[`AF<IB, B?>`](#条件函数) | 如果条件函数成立，减少物品栈数量 |
 
 * Kotlin
 ```kotlin
