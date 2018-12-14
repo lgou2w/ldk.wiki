@@ -184,36 +184,56 @@ listOf(1, 2, 3, 4, 5)
 
 ## 扩展函数
 
-| 名称             | Kotlin                    | Java                      |
-| :--------------- | :------------------------ | :------------------------ |
-| notNull          | `T?.notNull`              | `CommonKt.notNull`        |
-| applyIfNotNull   | `T?.applyIfNotNull`       | `CommonKt.applyIfNotNull` |
-| letIfNotNull     | `T?.letIfNotNull`         | `CommonKt.letIfNotNull`   |
-| isTrue           | `Boolean?.isTrue`         | `CommonKt.isTrue`         |
-| isFalse          | `Boolean?.isFalse`        | `CommonKt.isFalse`        |
-| orTrue           | `Boolean?.orTrue`         | `CommonKt.orTrue`         |
-| orFalse          | `Boolean?.orFalse`        | `CommonKt.orFalse`        |
-| isLater          | `Comparable<T>.isLater`   | `CommonKt.isLater`        |
-| isOrLater        | `Comparable<T>.isOrLater` | `CommonKt.isOrLater`      |
-| isRange          | `Comparable<T>.isRange`   | `CommonKt.isRange`        |
-| isOrRange        | `Comparable<T>.isOrRange` | `CommonKt.isOrRange`      |
+| 名称                               | Kotlin                    | Java                      |
+| :--------------------------------- | :------------------------ | :------------------------ |
+| [notNull](#notNull)                | `T?.notNull`              | `CommonKt.notNull`        |
+| [applyIfNotNull](applyIfNotNull)   | `T?.applyIfNotNull`       | `CommonKt.applyIfNotNull` |
+| [letIfNotNull](#letIfNotNull)      | `T?.letIfNotNull`         | `CommonKt.letIfNotNull`   |
+| [isTrue](#isTrue)                  | `Boolean?.isTrue`         | `CommonKt.isTrue`         |
+| [isFalse](#isFalse)                | `Boolean?.isFalse`        | `CommonKt.isFalse`        |
+| [orTrue](#orTrue)                  | `Boolean?.orTrue`         | `CommonKt.orTrue`         |
+| [orFalse](#orFalse)                | `Boolean?.orFalse`        | `CommonKt.orFalse`        |
+| [isLater](#isLater)                | `Comparable<T>.isLater`   | `CommonKt.isLater`        |
+| [isOrLater](#isOrLater)            | `Comparable<T>.isOrLater` | `CommonKt.isOrLater`      |
+| [isRange](#isRange)                | `Comparable<T>.isRange`   | `CommonKt.isRange`        |
+| [isOrRange](#isOrRange)            | `Comparable<T>.isOrRange` | `CommonKt.isOrRange`      |
+
+### notNull
+### applyIfNotNull
+### letIfNotNull
+### isTrue
+### isFalse
+### orTrue
+### orFalse
+### isLater
+### isOrLater
+### isRange
+### isOrRange
 
 ## 委托属性
 
-| 名称               | Kotlin                  | Java                          |
-| :----------------- | :---------------------- | :---------------------------- |
-| lazyClass          | `by lazyClass`          | `CommonKt.lazyClass`          |
-| lazyAnyClass       | `by lazyAnyClass`       | `CommonKt.lazyAnyClass`       |
-| lazyAnyOrNullClass | `by lazyAnyOrNullClass` | `CommonKt.lazyAnyOrNullClass` |
+| 名称                                      | Kotlin                  | Java                          |
+| :---------------------------------------- | :---------------------- | :---------------------------- |
+| [lazyClass](#lazyClass)                   | `by lazyClass`          | `CommonKt.lazyClass`          |
+| [lazyAnyClass](#lazyAnyClass)             | `by lazyAnyClass`       | `CommonKt.lazyAnyClass`       |
+| [lazyAnyOrNullClass](#lazyAnyOrNullClass) | `by lazyAnyOrNullClass` | `CommonKt.lazyAnyOrNullClass` |
+
+### lazyClass
 
 ## 工具类
 
-| 名称            | Kotlin  | Java |
-| :-------------- | :------ | :--- |
-| Enums           | `见详情` | `同` |
-| Builder         | `见详情` | `同` |
-| Valuable        | `见详情` | `同` |
-| IteratorChain   | `见详情` | `同` |
-| ComparisonChain | `见详情` | `同` |
+| 名称                                | Kotlin  | Java |
+| :---------------------------------- | :------ | :--- |
+| [Enums](#Enums)                     | `见详情` | `同` |
+| [Builder](#Builder)                 | `见详情` | `同` |
+| [Valuable](#Valuable)               | `见详情` | `同` |
+| [IteratorChain](#IteratorChain)     | `见详情` | `同` |
+| [ComparisonChain](#ComparisonChain) | `见详情` | `同` |
+
+### Enums
+### Builder
+### Valuable
+### IteratorChain
+### ComparisonChain
 
 #### [回到顶部](#commons)
