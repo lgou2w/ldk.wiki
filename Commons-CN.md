@@ -167,7 +167,7 @@ listOf(1, 2, 3, 4, 5)
 > 在 `LDK` 中，为 `Callable<T>`。<br />
 > 在 `Kotlin` 中，为 `() -> T`。<br />
 > 在 `Java` 中，为 `Function0<T>`。<br />
-> 在 `Java 8` 中，是 `java.util.concurrent.Callable<T>`。
+> 在 `Java` 中，是 `java.util.concurrent.Callable<T>`。
 
 * 略
 
@@ -178,7 +178,7 @@ listOf(1, 2, 3, 4, 5)
 > 在 `LDK` 中，为 `Runnable`。<br />
 > 在 `Kotlin` 中，为 `() -> Unit`。<br />
 > 在 `Java` 中，为 `Function0<Unit>`。<br />
-> 在 `Java 8` 中，是 `java.lang.Runnable`。
+> 在 `Java` 中，是 `java.lang.Runnable`。
 
 * 略
 
