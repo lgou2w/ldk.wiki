@@ -103,7 +103,7 @@ val itemStack = ItemBuilder.of(Material.IRON_SWORD) // 铁剑
 
 | 名称            | 参数                            | 说明                          |
 | :-------------- | :----------------------------- | :---------------------------- |
-| **build**       | N/A                            | 构建物品栈对象并返回            |
+| **build**       | `N/A`                          | 构建物品栈对象并返回            |
 | **reBuilder**   | `Material, Int, Int`           | 以给定参数重建物品构建者对象     |
 | getCount        | `(ItemBuilder, Int) -> Unit`   | 获取当前物品栈的数量            |
 | setCount        | `Int`                          | 设置当前物品栈的数量            |
