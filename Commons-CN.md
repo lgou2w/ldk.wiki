@@ -33,8 +33,8 @@
 | [消费者](#消费者)        | `Consumer<T>` = `(T) -> Unit`            | `Function1<T, Unit>`    |
 | [应用器](#应用器)        | `Applicator<T>` = `T.() -> Unit`         | `Function1<T, Unit>`    |
 | [应用器函数](#应用器函数) | `ApplicatorFunction<T, R>` = `T.() -> R` | `Function1<T, R>`       |
-| [可回调](#可回调)        | `Callable<T>` = `() -> T`                | `Function0<T>`           |
-| [可运行](#可运行)        | `Runnable` = `() -> Unit`                | `Function0<Unit>`        |
+| [可回调](#可回调)        | `Callable<T>` = `() -> T`                | `Function0<T>`          |
+| [可运行](#可运行)        | `Runnable` = `() -> Unit`                | `Function0<Unit>`       |
 
 ### 谓词
 
@@ -199,16 +199,201 @@ listOf(1, 2, 3, 4, 5)
 | [isOrRange](#isOrRange)            | `Comparable<T>.isOrRange` | `CommonKt.isOrRange`      |
 
 ### notNull
+
+**`notNull` 表示接受一个参数 `T`，如果参数为 `null` 则抛出空指针异常。**
+
+* Kotlin
+```kotlin
+var str : String? = null
+str.notNull() // 空指针异常：NPE
+
+str = "Hello"
+val value : String = str.notNull()
+println(value) // Hello
+```
+
+* Java
+```java
+String str = null;
+CommonKt.notNull(str); // 空指针异常：NPE
+```
+
 ### applyIfNotNull
+
+**`applyIfNotNull` 表示接受一个参数 `T`，如果参数不为 `null` 则调用给定的[应用器](#应用器)。**
+
+* Kotlin
+```kotlin
+var str : String? = null
+str.applyIfNotNull { println(this) } // 什么都不会发生，因为 str 是 null
+
+str = "HelloWorld!"
+str.applyIfNotNull { println(this) } // HelloWorld
+```
+
+* Java
+```java
+String str = null;
+CommonKt.applyIfNotNull(str, v -> {
+  System.out.println(v);
+  return Unit.INSTANCE;
+}); // 同理，什么事都没发生，因为 str 为 null
+```
+
 ### letIfNotNull
+
+**`letIfNotNull` 表示接受一个参数 `T`，如果参数不为 `null` 则调用给定的[应用器函数](#应用器函数)，并返回结果 `R`。如果参数为 `null` 则返回结果 `R` 的 `null` 值。**
+
+* Kotlin
+```kotlin
+var str : String? = null
+str.letIfNotNull { this + "str2" } // null，因为 str 是 null
+
+str = "123456"
+str.letIfNotNull { this.toInt() } // 123456，结果类型应为：Int?
+```
+
+* Java
+```java
+String str = "123456";
+Integer value = CommonKt.letIfNotNull(str, Integer::parseInt);
+// 123456
+```
+
 ### isTrue
+
+**`isTrue` 表示接受一个 `Boolean` 参数，如果参数不为 `null` 并且为 `true`，那么结果为 `true`。**
+
+* Kotlin
+```kotlin
+var v : Boolean? = null
+v.isTrue() // false
+true.isTrue() // true
+false.isTrue() // false
+```
+
+* Java
+```java
+Boolean v = null;
+CommonKt.isTrue(v); // false
+```
+
 ### isFalse
+
+**`isFalse` 表示接受一个 `Boolean` 参数，如果参数为 `null` 或者为 `false`，那么结果为 `true`。**
+
+* Kotlin
+```kotlin
+var v : Boolean? = null
+v.isFalse() // true
+true.isFalse() // false
+false.isFalse() // true
+```
+
+* Java
+```java
+Boolean v = null;
+CommonKt.isFalse(v); // true
+```
 ### orTrue
+
+**`orTrue` 表示接受一个 `Boolean` 参数，如果参数为 `null` 或者为 `true`，那么结果为 `true`。**
+
+* Kotlin
+```kotlin
+var v : Boolean? = null
+v.orTrue() // true
+true.orTrue() // true
+false.orTrue() // false
+```
+
+* Java
+```java
+Boolean v = null;
+CommonKt.orTrue(v); // true
+```
+
 ### orFalse
+
+**`orFalse` 表示接受一个 `Boolean` 参数，如果参数为 `null` 或者为 `false`，那么结果为 `false`。**
+
+* Kotlin
+```kotlin
+var v : Boolean? = null
+v.orFalse() // false
+true.orFalse() // false
+false.orFalse() // true
+```
+
+* Java
+```java
+Boolean v = null;
+CommonKt.orFalse(v); // false
+```
+
 ### isLater
+
+**`isLater` 表示接受一个 `Comparable<T>` 子类参数 `C`，如果是在给定参数 `other` 之后，那么返回 `true`。**
+
+* Kotlin
+```kotlin
+"z".isLater("b") // true
+"a".isLater("z") // false
+```
+
+* Java
+```java
+CommonKt.isLater("z", "b"); // true
+CommonKt.isLater("a", "z"); // false
+```
+
 ### isOrLater
+
+**`isOrLater` 表示接受一个 `Comparable<T>` 子类参数 `C`，如果是在给定参数 `other` 相等或之后，那么返回 `true`。**
+
+* Kotlin
+```kotlin
+"z".isOrLater("b") // true
+"b".isOrLater("b") // true
+```
+
+* Java
+```java
+CommonKt.isOrLater("z", "b"); // true
+CommonKt.isOrLater("b", "b"); // true
+```
+
 ### isRange
+
+**`isRange` 表示接受一个 `Comparable<T>` 子类参数 `C`，如果是在给定参数 `min` 和 `max` 之间，那么返回 `true`。**
+
+* Kotlin
+```kotlin
+"b".isRange("a", "c") // true
+"b".isRange("a", "b") // false
+```
+
+* Java
+```java
+CommonKt.isRange("b", "a", "c"); // true
+CommonKt.isRange("b", "a", "b"); // false
+```
+
 ### isOrRange
+
+**`isOrRange` 表示接受一个 `Comparable<T>` 子类参数 `C`，如果是在给定参数 `min` 和 `max` 相等或之间，那么返回 `true`。**
+
+* Kotlin
+```kotlin
+"b".isOrRange("a", "c") // true
+"b".isOrRange("a", "b") // true
+```
+
+* Java
+```java
+CommonKt.isOrRange("b", "a", "c"); // true
+CommonKt.isOrRange("b", "a", "b"); // true
+```
 
 ## 委托属性
 
