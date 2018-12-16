@@ -184,19 +184,19 @@ listOf(1, 2, 3, 4, 5)
 
 ## 扩展函数
 
-| 名称                               | Kotlin                    | Java                      |
-| :--------------------------------- | :------------------------ | :------------------------ |
-| [notNull](#notNull)                | `T?.notNull`              | `CommonKt.notNull`        |
-| [applyIfNotNull](applyIfNotNull)   | `T?.applyIfNotNull`       | `CommonKt.applyIfNotNull` |
-| [letIfNotNull](#letIfNotNull)      | `T?.letIfNotNull`         | `CommonKt.letIfNotNull`   |
-| [isTrue](#isTrue)                  | `Boolean?.isTrue`         | `CommonKt.isTrue`         |
-| [isFalse](#isFalse)                | `Boolean?.isFalse`        | `CommonKt.isFalse`        |
-| [orTrue](#orTrue)                  | `Boolean?.orTrue`         | `CommonKt.orTrue`         |
-| [orFalse](#orFalse)                | `Boolean?.orFalse`        | `CommonKt.orFalse`        |
-| [isLater](#isLater)                | `Comparable<T>.isLater`   | `CommonKt.isLater`        |
-| [isOrLater](#isOrLater)            | `Comparable<T>.isOrLater` | `CommonKt.isOrLater`      |
-| [isRange](#isRange)                | `Comparable<T>.isRange`   | `CommonKt.isRange`        |
-| [isOrRange](#isOrRange)            | `Comparable<T>.isOrRange` | `CommonKt.isOrRange`      |
+| 名称                              | Kotlin                    | Java                      |
+| :-------------------------------- | :------------------------ | :------------------------ |
+| [notNull](#notNull)               | `T?.notNull`              | `CommonKt.notNull`        |
+| [applyIfNotNull](#applyIfNotNull) | `T?.applyIfNotNull`       | `CommonKt.applyIfNotNull` |
+| [letIfNotNull](#letIfNotNull)     | `T?.letIfNotNull`         | `CommonKt.letIfNotNull`   |
+| [isTrue](#isTrue)                 | `Boolean?.isTrue`         | `CommonKt.isTrue`         |
+| [isFalse](#isFalse)               | `Boolean?.isFalse`        | `CommonKt.isFalse`        |
+| [orTrue](#orTrue)                 | `Boolean?.orTrue`         | `CommonKt.orTrue`         |
+| [orFalse](#orFalse)               | `Boolean?.orFalse`        | `CommonKt.orFalse`        |
+| [isLater](#isLater)               | `Comparable<T>.isLater`   | `CommonKt.isLater`        |
+| [isOrLater](#isOrLater)           | `Comparable<T>.isOrLater` | `CommonKt.isOrLater`      |
+| [isRange](#isRange)               | `Comparable<T>.isRange`   | `CommonKt.isRange`        |
+| [isOrRange](#isOrRange)           | `Comparable<T>.isOrRange` | `CommonKt.isOrRange`      |
 
 ### notNull
 
