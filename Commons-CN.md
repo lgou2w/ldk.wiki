@@ -404,8 +404,52 @@ CommonKt.isOrRange("b", "a", "b"); // true
 | [lazyAnyOrNullClass](#lazyAnyOrNullClass) | `by lazyAnyOrNullClass` | `CommonKt.lazyAnyOrNullClass` |
 
 ### lazyClass
+
+**`lazyClass` 表示用于延迟加载一个类型 `Class<T>` 的委托属性。**
+
+* Kotlin
+```kotlin
+val clazz by lazyClass { String::class.java }
+println(clazz) // class java.lang.String
+```
+
+* Java
+```java
+LazyClass<String> clazz = CommonKt.lazyClass(() -> String.class);
+System.out.println(clazz) // class java.lang.String
+```
+
 ### lazyAnyClass
+
+**`lazyAnyClass` 表示用于延迟加载一个类型 `Class<*>` 的委托属性。**
+
+* Kotlin
+```kotlin
+val clazz by lazyAnyClass { Class.forName("java.lang.String") }
+println(clazz) // class java.lang.String
+```
+
+* Java
+```java
+LazyAnyClass clazz = CommonKt.lazyAnyClass(() -> String.class);
+System.out.println(clazz) // class java.lang.String
+```
+
 ### lazyAnyOrNullClass
+
+**`lazyAnyOrNullClass` 表示用于延迟加载一个类型 `Class<*>` 或 `null` 值的委托属性。**
+
+* Kotlin
+```kotlin
+val clazz by lazyAnyOrNullClass { null }
+println(clazz) // null
+```
+
+* Java
+```java
+LazyAnyOrNullClass clazz = CommonKt.lazyAnyOrNullClass(() -> null);
+System.out.println(clazz) // null
+```
 
 ## 工具类
 
