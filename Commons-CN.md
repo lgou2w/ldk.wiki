@@ -321,8 +321,8 @@ CommonKt.orTrue(v); // true
 ```kotlin
 var v : Boolean? = null
 v.orFalse() // false
-true.orFalse() // false
-false.orFalse() // true
+true.orFalse() // true
+false.orFalse() // false
 ```
 
 * Java
