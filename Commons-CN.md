@@ -453,17 +453,84 @@ System.out.println(clazz) // null
 
 ## 工具类
 
-| 名称                                | Kotlin  | Java |
-| :---------------------------------- | :------ | :--- |
-| [Enums](#Enums)                     | `见详情` | `同` |
-| [Builder](#Builder)                 | `见详情` | `同` |
-| [Valuable](#Valuable)               | `见详情` | `同` |
-| [IteratorChain](#IteratorChain)     | `见详情` | `同` |
-| [ComparisonChain](#ComparisonChain) | `见详情` | `同` |
+| 名称                                |
+| :---------------------------------- |
+| [Builder](#Builder)                 |
+| [Valuable](#Valuable)               |
+| [Enums](#Enums)                     |
+| [IteratorChain](#IteratorChain)     |
+| [ComparisonChain](#ComparisonChain) |
+
+### Builder
+
+**`Builder` 提供了一个 `build` 函数用于构建结果 `R` 类型的构建者函数式接口。**
+
+| 已知实现类             | 说明                                        |
+| :-------------------- | :------------------------------------------ |
+| ItemBuilder           | 物品构建者，用于快速方便链式的构建物品栈。      |
+| FireworkEffectBuilder | 烟花效果构建者，快速方便链式创建烟花效果。      |
+| ChatComponentFancy    | 花式聊天组件，快速方便创建多个聊天组件进行连接。 |
+
+### Valuable
+
+**`Valuable` 提供了一个只读的类型 `V` 的成员 `value` 接口。一般用于枚举类，请参考 [Enums](#Enums)。**
+
+* 例子
+```kotlin
+enum class MyEnum(override val value: Int) : Valuable<Int> {
+  FOO(0), BAR(1);
+}
+val foo = Enums.ofValuableNotNull(MyEnum::class.java, 0) // 0 = FOO.value
+println(foo === MyEnum.FOO) // true
+println(foo.value) // 0
+```
 
 ### Enums
-### Builder
-### Valuable
+
+**`Enums` 是一个用于快速通过给定的条件以获取指定枚举类的枚举项的工具类。**
+
+| 名称              | 泛型                                       | 参数                                     |
+| :---------------- | :---------------------------------------- | :--------------------------------------- |
+| of                | `T : Enum<T>`                             | `Class<T>, Predicate<T>, T?`             |
+| ofName            | `T : Enum<T>`                             | `Class<T>, String, T?`                   |
+| ofOrigin          | `T : Enum<T>`                             | `Class<T>, Int, T?`                      |
+| ofValuable        | `V, T where T : Enum<T>, T : Valuable<V>` | `Class<T>, V?, T?`                       |
+| ofValuableNotNull | `V, T where T : Enum<T>, T : Valuable<V>` | `Class<T>, V?, T?`                       |
+| from              | `T`                                       | `Class<T>, Predicate<Enum<*>>, Enum<*>?` |
+| fromName          | `T`                                       | `Class<T>, String, Enum<*>?`             |
+| fromOrigin        | `T`                                       | `Class<T>, Int, Enum<*>?`                |
+| fromValuable      | `V, T where T : Enum<*>, T : Valuable<V>` | `Class<T>, V?, Enum<*>?`                 |
+
+* 例子
+```kotlin
+enum class MyEnum(override val value: Int) : Valuable<Int> {
+  FOO(233), BAR(666);
+}
+
+// of : 从给定的谓词条件匹配
+Enums.of(MyEnum::class.java, { it.name == "FOO" }) // MyEnum.FOO
+
+// ofName : 从给定的名称匹配
+Enums.of(MyEnum::class.java, "FOO") // MyEnum.FOO, FOO.name == "FOO"
+
+// ofOrigin : 从给定的枚举序数匹配
+Enums.ofOrigin(MyEnum::class.java, 1) // MyEnum.BAR, BAR.ordinal == 1
+
+// ofValuable : 从枚举类已实现的 Valuable 接口的 value 值匹配
+Enums.ofValuable(MyEnum::class.java, 233) // MyEnum.FOO, FOO.value == 233
+
+// ofValuableNotNull : 从枚举类已实现的 Valuable 接口的 value 值匹配，如果匹配为 null 抛出空指针异常
+Enums.ofValuableNotNull(MyEnum::class.java, 666) // MyEnum.BAR, BAR.value == 666
+Enums.ofValuableNotNull(MyEnum::class.java, 789) // NullPointerException
+
+
+// from 开头的函数一般表示是从一个不明的枚举类进行匹配，返回结果 Enum<*>
+val clazz : Class<out Enum<*>> = MyEnum::class.java
+
+Enums.from(clazz, { it.name == "FOO" }) // MyEnum.FOO
+Enums.fromOrigin(clazz, 1) // MyEnum.BAR, BAR.ordinal == 1
+```
+
 ### IteratorChain
 ### ComparisonChain
 
