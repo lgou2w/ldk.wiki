@@ -20,23 +20,16 @@
 
 > `LDK` 整个项目使用的是 `Maven` 项目依赖管理。如果您的项目使用的是 `Maven`、`Gradle`、`sbt` 或 `leiningen` 等等项目依赖管理那么可以使用此方法来管理项目依赖。如果您不知道 `Maven` 是什么或者不想使用项目依赖管理，那么请参阅 [集成开发环境](#集成开发环境) 安装。
 
-**注意，项目的版本会发布在 [`Jitpack`](https://jitpack.io/#lgou2w/ldk) 内，详情请参考。**
+**注意，项目的版本会发布在 [`Maven`](https://search.maven.org/search?q=g:com.lgou2w%20AND%20a:ldk*) 内，详情请参考。**
 
 * 使用 `Maven` 项目依赖管理
 ```xml
-<!-- 添加 Jitpack 仓库到 pom.xml 中 -->
-<repositories>
-  <repository>
-    <id>jitpack.io</id>
-    <url>https://jitpack.io</url>
-  </repository>
-</repositories>
 <!-- 添加项目依赖 -->
 <dependencies>
   <dependency>
-    <groupId>com.github.lgou2w.ldk</groupId> <!-- 在 Jitpack 中唯一的组 Id -->
+    <groupId>com.lgou2w</groupId> <!-- 唯一的组 Id -->
     <artifactId>${module}</artifactId> <!-- 依赖的模块名，例如 ldk-nbt -->
-    <version>${version}</version> <!-- 依赖的版本号，例如 0.1.7-rc -->
+    <version>${version}</version> <!-- 依赖的版本号，例如 0.1.8-beta8 -->
     <scope>compile</scope> <!-- 如果使用 shaded 插件，那么将 ldk-nbt 打包到归档内 -->
   </dependency>
   <!-- 当然，你可以添加更多的其他依赖... -->
@@ -45,21 +38,14 @@
 
 * 使用 `Gradle` 项目依赖管理
 ```groovy
-allprojects {
-  repositories {
-    ...
-    maven { url 'https://jitpack.io' }
-  }
-}
-
 dependencies {
   // ${module} 依赖的模块名
   // ${versin} 依赖的版本号
-  compile 'com.github.lgou2w.ldk:${module}:${version}'
+  compile 'com.lgou2w:${module}:${version}'
 }
 ```
 
-* 其他项目依赖请参阅 [`Jitpack`](https://jitpack.io/#lgou2w/ldk) 内容
+* 其他项目依赖请参阅 [`Maven`](https://search.maven.org/search?q=g:com.lgou2w%20AND%20a:ldk*) 内容
 
 ### 集成开发环境
 
@@ -96,7 +82,7 @@ mvn clean package
 
 > 对于 `Bukkit` 来说，`LDK` 显得有点特殊。其实 `LDK` 的前身就是 [`MoonLake`](https://github.com/McMoonLakeDev/MoonLake) 核心插件，只不过已经存档且弃坑了。`LDK` 的出现就是为了解决耦合性，提高扩展性的。回到正题，除去 [`ldk-bukkit-plugin`](https://github.com/lgou2w/ldk/blob/develop/ldk-bukkit/ldk-bukkit-plugin) 模块，其他的 `ldk-bukkit` 模块都是可以单独依赖的。它只不过是为 `Bukkit` 服务端提供了一个 `LDK` 的插件运行时，包含了一些常用的模块，方便其他插件使用和依赖。
 
-**具体包含了哪些常用模块，可以到这里 [`ldk-bukkit-plugin/pom.xml#L28-L113`](https://github.com/lgou2w/ldk/blob/develop/ldk-bukkit/ldk-bukkit-plugin/pom.xml#L28-L113) 查看。**
+**具体包含了哪些常用模块，可以到这里 [`ldk-bukkit-plugin/pom.xml#L29-L119`](https://github.com/lgou2w/ldk/blob/develop/ldk-bukkit/ldk-bukkit-plugin/pom.xml#L29-L119) 查看。**
 
 ### 使用项目依赖管理
 
@@ -105,9 +91,9 @@ mvn clean package
 * Maven
 ```xml
 <dependency>
-  <groupId>com.github.lgou2w.ldk</groupId>
+  <groupId>com.lgou2w</groupId>
   <artifactId>ldk-bukkit-plugin</artifactId>
-  <version>${version}</version> <!-- 依赖的版本号，例如 0.1.7-rc -->
+  <version>${version}</version> <!-- 依赖的版本号，例如 0.1.8-beta8 -->
   <scope>provided</scope> <!-- 使用 provided 方式和 LDK 插件运行时 -->
 </dependency>
 ```
@@ -117,7 +103,7 @@ mvn clean package
 dependencies {
   // ${versin} 依赖的版本号
   // 使用 implementation 方式和 LDK 插件运行时
-  implementation 'com.github.lgou2w.ldk:ldk-bukkit-plugin:${version}'
+  implementation 'com.lgou2w:ldk-bukkit-plugin:${version}'
 }
 ```
 
