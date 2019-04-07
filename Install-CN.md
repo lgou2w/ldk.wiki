@@ -82,7 +82,7 @@ mvn clean package
 
 > 对于 `Bukkit` 来说，`LDK` 显得有点特殊。其实 `LDK` 的前身就是 [`MoonLake`](https://github.com/McMoonLakeDev/MoonLake) 核心插件，只不过已经存档且弃坑了。`LDK` 的出现就是为了解决耦合性，提高扩展性的。回到正题，除去 [`ldk-bukkit-plugin`](https://github.com/lgou2w/ldk/blob/develop/ldk-bukkit/ldk-bukkit-plugin) 模块，其他的 `ldk-bukkit` 模块都是可以单独依赖的。它只不过是为 `Bukkit` 服务端提供了一个 `LDK` 的插件运行时，包含了一些常用的模块，方便其他插件使用和依赖。
 
-**具体包含了哪些常用模块，可以到这里 [`ldk-bukkit-plugin/pom.xml#L29-L119`](https://github.com/lgou2w/ldk/blob/develop/ldk-bukkit/ldk-bukkit-plugin/pom.xml#L29-L119) 查看。**
+**具体包含了哪些常用模块，可以到这里 [`ldk-bukkit-plugin/pom.xml#L44-L141`](https://github.com/lgou2w/ldk/blob/develop/ldk-bukkit/ldk-bukkit-plugin/pom.xml#L44-L141) 查看。**
 
 ### 使用项目依赖管理
 
