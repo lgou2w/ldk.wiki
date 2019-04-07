@@ -57,7 +57,7 @@
 
 ## 结构
 
-> 如果您想继承物品构建，那么您应该继承 `ItemBuilderBase` 抽象类，而不是实现 `ItemBuilder` 接口。
+> 如果您想扩展物品构建，那么您应该继承 `ItemBuilderBase` 抽象类，而不是实现 `ItemBuilder` 接口。
 
 | 名称              | 类型         | 超类              | 可被继承 |
 | :---------------- | :---------- | :---------------- | :-----: |
@@ -116,20 +116,13 @@ val itemStack = ItemBuilder.of(Material.IRON_SWORD) // 铁剑
 * Kotlin
 ```kotlin
 ItemBuilder.of(Material.IRON_SWORD)
-  // 获取数量
-  .getCount { _, count -> println("拥有 $count 数量") }
-  // 设置数量
-  .setCount(5)
-  // 如果物品栈数量为 1 则设置数量为 5
-  .setCountIf(5) { count == 1 }
-  // 将物品栈数量增加 5 个
-  .increaseCount(5)
-  // 如果物品栈耐久度是满的，那么数量增加 5 个
-  .increaseCountIf(5) { durability == maxDurability }
-  // 将物品栈数量减少 5 个
-  .decreaseCount(5)
-  // 如果物品栈自定义名称为 null，那么数量减少 5 个
-  .decreaseCountIf(5) { displayName == null }
+  .getCount { _, count -> println("拥有 $count 数量") } // 获取数量
+  .setCount(5) // 设置数量
+  .setCountIf(5) { count == 1 } // 如果物品栈数量为 1 则设置数量为 5
+  .increaseCount(5) // 将物品栈数量增加 5 个
+  .increaseCountIf(5) { durability == maxDurability } // 如果物品栈耐久度是满的，那么数量增加 5 个
+  .decreaseCount(5) // 将物品栈数量减少 5 个
+  .decreaseCountIf(5) { displayName == null } // 如果物品栈自定义名称为 null，那么数量减少 5 个
 ```
 
 #### [回到顶部](#itemBuilder)
