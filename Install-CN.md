@@ -29,7 +29,7 @@
   <dependency>
     <groupId>com.lgou2w</groupId> <!-- 唯一的组 Id -->
     <artifactId>${module}</artifactId> <!-- 依赖的模块名，例如 ldk-nbt -->
-    <version>${version}</version> <!-- 依赖的版本号，例如 0.1.8-beta8 -->
+    <version>${version}</version> <!-- 依赖的版本号，例如 0.1.8-rc2 -->
     <scope>compile</scope> <!-- 如果使用 shaded 插件，那么将 ldk-nbt 打包到归档内 -->
   </dependency>
   <!-- 当然，你可以添加更多的其他依赖... -->
@@ -50,11 +50,6 @@ dependencies {
 ### 集成开发环境
 
 > 这种方法安装其实就是给开发工具添加本地依赖库。例如 `Intellij IDEA`、`Eclipse` 或 `BetBeans` 等等这些开发工具，可以从下面下载已构建好的归档依赖库。具体如何给开发工具添加依赖库，不再一一说明。
-
-* [`稳定版`](http://www.soulbound.me/job/ldk/) (master)
-* [`开发版`](http://www.soulbound.me/job/ldk_Dev) (develop)
-
-非常感谢 [**`@25`**](https://github.com/25) 提供的 `Jenkins CI` 生命周期。
 
 PS.强烈建议使用 `Maven` 或 `Gradle` 项目依赖管理。（雾
 
