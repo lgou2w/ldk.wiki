@@ -1,4 +1,4 @@
-<a name="version"></a>
+<a name="compatibilities"></a>
 
 ![](https://raw.githubusercontent.com/lgou2w/ldk/develop/.images/ldk-logo.png)
 
@@ -18,4 +18,4 @@
 
 `import com.lgou2w.ldk.bukkit.version.*`
 
-#### [回到顶部](#version)
+#### [回到顶部](#compatibilities)

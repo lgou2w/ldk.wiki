@@ -1,4 +1,4 @@
-<a name="gui"></a>
+<a name="guis"></a>
 
 ![](https://raw.githubusercontent.com/lgou2w/ldk/develop/.images/ldk-logo.png)
 
@@ -18,4 +18,4 @@
 
 `import com.lgou2w.ldk.bukkit.gui.*`
 
-#### [回到顶部](#gui)
+#### [回到顶部](#guis)

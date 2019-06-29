@@ -1,4 +1,4 @@
-<a name="bukkit_common"></a>
+<a name="bukkit_commons"></a>
 
 ![](https://raw.githubusercontent.com/lgou2w/ldk/develop/.images/ldk-logo.png)
 
@@ -18,4 +18,4 @@
 
 `import com.lgou2w.ldk.bukkit.*`
 
-#### [回到顶部](#bukkit_common)
+#### [回到顶部](#bukkit_commons)
