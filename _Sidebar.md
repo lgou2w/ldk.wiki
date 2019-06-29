@@ -1,24 +1,3 @@
-## English
-* [Index](https://github.com/lgou2w/ldk/wiki/Index)
-* [Install](https://github.com/lgou2w/ldk/wiki/Install)
-* Features
-  * [Commons](https://github.com/lgou2w/ldk/wiki/Commons)
-  * [NBT](https://github.com/lgou2w/ldk/wiki/NBT)
-  * [ChatComponent](https://github.com/lgou2w/ldk/wiki/ChatComponent)
-* Advanced
-  * [SQL](https://github.com/lgou2w/ldk/wiki/SQL)
-  * [Reflects](https://github.com/lgou2w/ldk/wiki/Reflects)
-  * [Coroutines](https://github.com/lgou2w/ldk/wiki/Coroutines)
-* Bukkit
-  * [Commons](https://github.com/lgou2w/ldk/wiki/BukkitCommons)
-  * [Compatibility](https://github.com/lgou2w/ldk/wiki/Compatibilities)
-  * [Depends](https://github.com/lgou2w/ldk/wiki/Depends)
-  * [Commands](https://github.com/lgou2w/ldk/wiki/Commands)
-  * [Gui](https://github.com/lgou2w/ldk/wiki/Guis)
-  * [NBT](https://github.com/lgou2w/ldk/wiki/Bukkit-NBT)
-  * [ItemBuilder](https://github.com/lgou2w/ldk/wiki/ItemBuilder)
-  * [Particles](https://github.com/lgou2w/ldk/wiki/Particles)
-
 ## 简体中文
 * [索引](https://github.com/lgou2w/ldk/wiki/Index-CN)
 * [安装](https://github.com/lgou2w/ldk/wiki/Install-CN)
@@ -39,3 +18,24 @@
   * [NBT 标签](https://github.com/lgou2w/ldk/wiki/Bukkit-NBT-CN)
   * [物品构建](https://github.com/lgou2w/ldk/wiki/ItemBuilder-CN)
   * [粒子效果](https://github.com/lgou2w/ldk/wiki/Particles-CN)
+
+## English
+* [Index](https://github.com/lgou2w/ldk/wiki/Index)
+* [Install](https://github.com/lgou2w/ldk/wiki/Install)
+* Features
+  * [Commons](https://github.com/lgou2w/ldk/wiki/Commons)
+  * [NBT](https://github.com/lgou2w/ldk/wiki/NBT)
+  * [ChatComponent](https://github.com/lgou2w/ldk/wiki/ChatComponent)
+* Advanced
+  * [SQL](https://github.com/lgou2w/ldk/wiki/SQL)
+  * [Reflects](https://github.com/lgou2w/ldk/wiki/Reflects)
+  * [Coroutines](https://github.com/lgou2w/ldk/wiki/Coroutines)
+* Bukkit
+  * [Commons](https://github.com/lgou2w/ldk/wiki/BukkitCommons)
+  * [Compatibility](https://github.com/lgou2w/ldk/wiki/Compatibilities)
+  * [Depends](https://github.com/lgou2w/ldk/wiki/Depends)
+  * [Commands](https://github.com/lgou2w/ldk/wiki/Commands)
+  * [Gui](https://github.com/lgou2w/ldk/wiki/Guis)
+  * [NBT](https://github.com/lgou2w/ldk/wiki/Bukkit-NBT)
+  * [ItemBuilder](https://github.com/lgou2w/ldk/wiki/ItemBuilder)
+  * [Particles](https://github.com/lgou2w/ldk/wiki/Particles)
