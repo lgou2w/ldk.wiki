@@ -247,10 +247,10 @@ CommonKt.applyIfNotNull(str, v -> {
 * Kotlin
 ```kotlin
 var str : String? = null
-str.letIfNotNull { this + "str2" } // null，因为 str 是 null
+str.letIfNotNull { it + "str2" } // null，因为 str 是 null
 
 str = "123456"
-str.letIfNotNull { this.toInt() } // 123456，结果类型应为：Int?
+str.letIfNotNull { it.toInt() } // 123456，结果类型应为：Int?
 ```
 
 * Java
